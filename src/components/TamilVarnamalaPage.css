@@ -1,0 +1,276 @@
+.varnamala-container {
+    display: flex;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.vowels-section, .consonants-section {
+    flex: 1;
+    padding: 40px;
+    text-align: center;
+    transition: background-color 0.3s;
+    z-index: 1;
+    position: relative; /* For stars */
+}
+
+.vowels-section {
+    background-color: rgba(254, 243, 199, 0.5); /* Lighter Yellow */
+}
+
+.consonants-section {
+    background-color: rgba(224, 242, 254, 0.5); /* Lighter Blue */
+}
+
+/* Twinkling Stars Background */
+.vowels-section::before, .consonants-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: radial-gradient(white 1px, transparent 1px);
+    background-size: 30px 30px;
+    opacity: 0;
+    animation: twinkle-stars 3s infinite, fade-in-stars 2s forwards;
+}
+
+h2 {
+    margin-bottom: 40px;
+    color: #1a365d; /* Dark blue color for better contrast */
+    font-weight: bold;
+    font-size: 3.5rem;
+    text-shadow: 2px 2px 0px #a78bfa, 4px 4px 0px rgba(0,0,0,0.1);
+}
+
+.vowels-grid, .consonants-grid {
+    display: grid;
+    gap: 30px;
+    justify-content: center;
+    position: relative; /* Ensure stacking context */
+    z-index: 2; /* Place grid above the background animation */
+}
+
+.vowels-grid {
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+}
+
+.consonants-grid {
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+}
+
+.vowel-button, .consonant-button {
+    border: none;
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    font-size: 2.5rem;
+    color: #1a365d; /* Dark blue color for better contrast */
+    font-weight: bold; /* Make text bolder */
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.2s, color 0.2s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2), inset 0 -5px 0 rgba(0,0,0,0.2);
+}
+
+.consonant-button {
+    border-radius: 30px; /* Toy block shape */
+    position: relative;
+}
+
+/* Target the first consonant button */
+.consonant-button:first-child {
+    font-size: 3em;
+    font-weight: bold;
+    line-height: 1; /* Prevents extra space from line height */
+}
+
+.vowel-button:hover, .consonant-button:hover {
+    transform: scale(1.1) rotate(-5deg);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.25), inset 0 -5px 0 rgba(0,0,0,0.2);
+    animation: wiggle-button 0.5s;
+}
+
+/* Vibrant Toy Color Palette */
+.vowel-button:nth-child(1) { background-color: #F87171; } /* Red */
+.vowel-button:nth-child(2) { background-color: #FBBF24; } /* Amber */
+.vowel-button:nth-child(3) { background-color: #34D399; } /* Green */
+.vowel-button:nth-child(4) { background-color: #60A5FA; } /* Blue */
+.vowel-button:nth-child(5) { background-color: #A78BFA; } /* Violet */
+.vowel-button:nth-child(6) { background-color: #F472B6; } /* Pink */
+.vowel-button:nth-child(7) { background-color: #FB923C; } /* Orange */
+.vowel-button:nth-child(8) { background-color: #A3E635; } /* Lime */
+.vowel-button:nth-child(9) { background-color: #22D3EE; } /* Cyan */
+.vowel-button:nth-child(10) { background-color: #818CF8; } /* Indigo */
+.vowel-button:nth-child(11) { background-color: #E879F9; } /* Fuchsia */
+.vowel-button:nth-child(12) { background-color: #FB7185; } /* Rose */
+
+/* First consonant with multi-color gradient */
+.consonant-button:nth-child(1) {  /* க */
+    background: linear-gradient(45deg, #FF1A0D, #FF8500, #FFE600, #00FF3B, #0066FF, #3D00FF);
+    background-size: 300% 300%;
+    animation: gradient-shift 6s ease infinite;
+    color: black;
+    text-shadow: 0 0 5px rgba(255,255,255,0.5);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+    filter: saturate(1.3);
+}
+
+/* Second consonant - matches first consonant style */
+.consonant-button:nth-child(2) {  /* ங */
+    background: linear-gradient(45deg, #FF1A0D, #FF8500, #FFE600, #00FF3B, #0066FF, #3D00FF);
+    background-size: 300% 300%;
+    animation: gradient-shift 6s ease infinite;
+    color: black;
+    font-weight: 900;
+    font-size: 3em;
+    text-shadow: 0 0 8px rgba(255,255,255,0.7);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+    filter: saturate(1.3);
+}
+
+/* Matching 3rd, 5th, 7th, 8th, 12th, 16th, 20th, and 21st consonants to first consonant's style */
+.consonant-button:nth-child(3),  /* ச */
+.consonant-button:nth-child(5),  /* த */
+.consonant-button:nth-child(7),  /* ப */
+.consonant-button:nth-child(8),  /* ம */
+.consonant-button:nth-child(12), /* வ */
+.consonant-button:nth-child(16), /* ற */
+.consonant-button:nth-child(20), /* ஹ */
+.consonant-button:nth-child(21) {  /* க்ஷ */
+    background: linear-gradient(45deg, #FF1A0D, #FF8500, #FFE600, #00FF3B, #0066FF, #3D00FF);
+    background-size: 300% 300%;
+    animation: gradient-shift 6s ease infinite;
+    color: black;
+    font-weight: 900;
+    font-size: 3em;
+    text-shadow: 0 0 8px rgba(255,255,255,0.7);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+    filter: saturate(1.3);
+}
+
+/* Animation for gradient shift */
+@keyframes gradient-shift {
+    0% { 
+        background-position: 0% 50%;
+        box-shadow: 0 0 20px currentColor;
+    }
+    50% { 
+        background-position: 100% 50%;
+        box-shadow: 0 0 30px currentColor;
+    }
+    100% { 
+        background-position: 0% 50%;
+        box-shadow: 0 0 20px currentColor;
+    }
+}
+
+/* Hover effects */
+.consonant-button:nth-child(1):hover,
+.consonant-button:nth-child(2):hover,
+.consonant-button:nth-child(3):hover {
+    transform: translateY(-3px);
+    filter: brightness(1.1);
+}
+
+/* Other coral colored consonants */
+.consonant-button:nth-child(5),  /* த */
+.consonant-button:nth-child(7),  /* ப */
+.consonant-button:nth-child(8)   /* ம */
+{ 
+    background-color: #FF6B6B; /* Coral color */
+}
+
+/* Blue colored consonants */
+.consonant-button:nth-child(4),  /* ஞ */
+.consonant-button:nth-child(6),  /* ந */
+.consonant-button:nth-child(9),  /* ய */
+.consonant-button:nth-child(10), /* ர */
+.consonant-button:nth-child(11), /* ல */
+.consonant-button:nth-child(13), /* ழ */
+.consonant-button:nth-child(14), /* ள */
+.consonant-button:nth-child(15), /* ற */
+.consonant-button:nth-child(17), /* ன */
+.consonant-button:nth-child(18), /* 19th consonant (if exists) */
+.consonant-button:nth-child(19)  /* 20th consonant (if exists) */
+{ 
+    background-color: #4D96FF; /* Blue color */
+}
+
+/* Other blue colored consonants */
+.consonant-button:nth-child(6),  /* ந */
+.consonant-button:nth-child(9),  /* ய */
+.consonant-button:nth-child(10), /* ர */
+.consonant-button:nth-child(11), /* ல */
+.consonant-button:nth-child(13), /* ழ */
+.consonant-button:nth-child(14), /* ள */
+.consonant-button:nth-child(15), /* ற */
+.consonant-button:nth-child(17), /* ன */
+.consonant-button:nth-child(18), /* 19th consonant (if exists) */
+.consonant-button:nth-child(19)  /* 20th consonant (if exists) */
+{ 
+    background-color: #4D96FF; /* Blue color */
+}
+/* Remaining consonants */
+.consonant-button:nth-child(4),  /* ஞ */
+.consonant-button:nth-child(2),  /* ங */
+.consonant-button:nth-child(3),  /* ச */
+.consonant-button:nth-child(5),  /* த */
+.consonant-button:nth-child(7),  /* ப */
+.consonant-button:nth-child(8),  /* ம */
+.consonant-button:nth-child(12), /* வ */
+.consonant-button:nth-child(16), /* ற */
+.consonant-button:nth-child(20), /* 21st consonant (if exists) */
+.consonant-button:nth-child(21)  /* 22nd consonant (if exists) */
+{ 
+    background-color: #FF3B20; /* Even Brighter Red */
+}
+
+/* Red colored consonants */
+.consonant-button:nth-child(4),  /* ஞ - 4th */
+.consonant-button:nth-child(6),  /* ந - 6th */
+.consonant-button:nth-child(9),  /* ய - 9th */
+.consonant-button:nth-child(10), /* ர - 10th */
+.consonant-button:nth-child(11), /* ல - 11th */
+.consonant-button:nth-child(13), /* ழ - 13th */
+.consonant-button:nth-child(14), /* ள - 14th */
+.consonant-button:nth-child(15), /* ற - 15th */
+.consonant-button:nth-child(17), /* ன - 17th */
+.consonant-button:nth-child(18), /* ஷ - 18th */
+.consonant-button:nth-child(19), /* ஸ - 19th */
+.consonant-button:nth-child(22), /* ஜ - 22nd */
+.consonant-button:nth-child(23)  /* ஹ - 23rd */
+{ 
+    background-color: #FF0000; /* Red */
+    color: white; /* White text for better contrast */
+}
+
+/* Emerald consonants (remaining ones that aren't red or blue) */
+.consonant-button:not(:nth-child(1)):not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(4)):not(:nth-child(5)):not(:nth-child(6)):not(:nth-child(7)):not(:nth-child(8)):not(:nth-child(9)):not(:nth-child(10)):not(:nth-child(11)):not(:nth-child(12)):not(:nth-child(13)):not(:nth-child(14)):not(:nth-child(15)):not(:nth-child(16)):not(:nth-child(17)):not(:nth-child(18)):not(:nth-child(19)):not(:nth-child(20)):not(:nth-child(21)):not(:nth-child(22)):not(:nth-child(23)) {
+    background-color: #6EE7B7; /* Emerald */
+}
+
+@keyframes twinkle-stars {
+    50% { opacity: 0.5; }
+}
+
+@keyframes fade-in-stars {
+    to { opacity: 1; }
+}
+
+@keyframes wiggle-button {
+    0%, 100% { transform: scale(1.1) rotate(-5deg); }
+    50% { transform: scale(1.1) rotate(5deg); }
+}

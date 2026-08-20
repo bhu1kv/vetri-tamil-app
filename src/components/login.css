@@ -1,0 +1,239 @@
+/* Login Page Styles */
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f5f7ff 0%, #eef1ff 100%);
+  position: relative;
+  overflow: hidden;
+  padding: 2rem 1rem;
+}
+
+.login-container {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 500px;
+  padding: 2.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.login-header .logo {
+  height: 80px;
+  margin-bottom: 1rem;
+}
+
+.login-header h1 {
+  color: #2c3e50;
+  margin: 0.5rem 0;
+  font-size: 1.8rem;
+}
+
+.login-header h1 span {
+  color: #4a6bff;
+  font-weight: 700;
+}
+
+.login-header p {
+  color: #6c757d;
+  margin: 0.5rem 0 0;
+  font-size: 1rem;
+}
+
+/* Auth Tabs */
+.auth-tabs {
+  display: flex;
+  margin-bottom: 2rem;
+  background: #f8f9fa;
+  border-radius: 50px;
+  padding: 0.25rem;
+}
+
+.auth-tabs .tab {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-weight: 600;
+  color: #6c757d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+}
+
+.auth-tabs .tab.active {
+  background: white;
+  color: #4a6bff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.tab-icon {
+  font-size: 1.1rem;
+}
+
+/* Form Styles */
+.form-content {
+  padding: 0.5rem 0;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: #495057;
+  font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  background-color: #fff;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #4a6bff;
+  box-shadow: 0 0 0 0.2rem rgba(74, 107, 255, 0.15);
+  outline: none;
+}
+
+/* Error States */
+.error {
+  border-color: #ff4444 !important;
+}
+
+.error-message {
+  color: #ff4444;
+  font-size: 0.8rem;
+  margin-top: 0.25rem;
+  display: block;
+}
+
+/* Buttons */
+.auth-button {
+  width: 100%;
+  padding: 0.9rem;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.auth-button.primary {
+  background: linear-gradient(135deg, #4a6bff 0%, #3a5ae8 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(74, 107, 255, 0.3);
+}
+
+.auth-button.primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(74, 107, 255, 0.4);
+}
+
+.auth-button.primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Form Footer */
+.form-footer {
+  text-align: center;
+  margin-top: 1.5rem;
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+
+.text-button {
+  background: none;
+  border: none;
+  color: #4a6bff;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  margin-left: 0.25rem;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.text-button:hover {
+  background: rgba(74, 107, 255, 0.1);
+  text-decoration: underline;
+}
+
+/* Decorative Elements */
+.decorative-corner {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(74, 107, 255, 0.1) 0%, rgba(74, 107, 255, 0.05) 100%);
+  z-index: 1;
+}
+
+.top-left {
+  top: -150px;
+  left: -150px;
+}
+
+.top-right {
+  top: -50px;
+  right: -100px;
+  width: 400px;
+  height: 400px;
+}
+
+.bottom-right {
+  bottom: -100px;
+  right: -100px;
+  width: 300px;
+  height: 300px;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 576px) {
+  .login-container {
+    padding: 1.5rem;
+    margin: 1rem;
+  }
+
+  .login-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .auth-tabs .tab {
+    font-size: 0.9rem;
+    padding: 0.6rem 0.5rem;
+  }
+
+  .decorative-corner {
+    display: none;
+  }
+}

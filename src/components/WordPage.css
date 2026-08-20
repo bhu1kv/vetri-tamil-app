@@ -1,0 +1,205 @@
+.word-page-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Floating Butterflies and Stars */
+.word-page-container::before, .word-page-container::after {
+    content: '';
+    position: absolute;
+    font-size: 3rem;
+    opacity: 0.7;
+    animation: flutter-around 20s linear infinite alternate;
+}
+
+.word-page-container::before {
+    content: '🦋';
+    top: 10%;
+    left: 15%;
+}
+
+.word-page-container::after {
+    content: '✨';
+    top: 80%;
+    right: 10%;
+    animation-duration: 15s;
+}
+n
+.reinforcement-container {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 25%;
+    pointer-events: none;
+}
+
+.reinforcement-container.left { left: 0; }
+.reinforcement-container.right { right: 0; }
+
+/* Word Actions Container */
+.word-actions {
+    position: fixed;  /* Changed from absolute to fixed */
+    top: 20px;
+    left: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    z-index: 9999;  /* Increased z-index */
+    background: white;  /* Changed to solid white for better visibility */
+    padding: 12px 20px;
+    border-radius: 50px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    border: 1px solid #e0e0e0;  /* Added border for better visibility */
+}
+
+/* Try Again Button */
+.try-again-button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #f44336, #d32f2f);
+    color: white !important; /* Force white text */
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    white-space: nowrap;
+    display: inline-flex !important; /* Force display */
+    align-items: center;
+    justify-content: center;
+    opacity: 1 !important; /* Force visibility */
+    visibility: visible !important; /* Force visibility */
+}
+
+/* Back Button */
+.back-button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #60a5fa, #818cf8);
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Hover and Active States */
+.try-again-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+    background: linear-gradient(135deg, #e53935, #c62828);
+}
+
+.try-again-button:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.back-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+    background: linear-gradient(45deg, #4f9cff, #6d7ae0);
+}
+
+.back-button:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.try-again-button:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+    background: linear-gradient(135deg, #e53935, #c62828);
+}
+
+.try-again-button:active {
+    transform: translateY(1px) scale(0.98);
+    box-shadow: 0 2px 10px rgba(244, 67, 54, 0.3);
+}
+
+/* Update back button to work in flex container */
+.back-button {
+    margin: 0;
+}
+
+.back-button {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(45deg, #60a5fa, #818cf8);
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 20;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.2), inset 0 -4px 0 rgba(0,0,0,0.2);
+}
+
+.back-button:hover {
+    transform: scale(1.1) rotate(-5deg);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3), 0 0 20px #fff, inset 0 -4px 0 rgba(0,0,0,0.2);
+}
+
+.word-cards-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+    z-index: 1;
+}
+
+.word-card {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    padding: 40px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 5px solid transparent;
+    border-image-slice: 1;
+    border-image-source: linear-gradient(45deg, #f87171, #fbbf24, #34d399);
+}
+
+.word-card:hover {
+    transform: translateY(-15px);
+    animation: wiggle-card 0.5s;
+}
+
+.word-image {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+    margin-bottom: 20px;
+}
+
+.word-text {
+    font-size: 2.8rem;
+    font-weight: bold;
+    color: #4B5563;
+}
+
+@keyframes flutter-around {
+    0% { transform: translateX(-10vw) translateY(0) rotate(0deg); }
+    100% { transform: translateX(110vw) translateY(-50px) rotate(20deg); }
+}
+
+@keyframes wiggle-card {
+    0%, 100% { transform: translateY(-15px) rotate(0deg); }
+    25% { transform: translateY(-15px) rotate(-3deg); }
+    75% { transform: translateY(-15px) rotate(3deg); }
+}

@@ -1,0 +1,70 @@
+.rainbow-container {
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    z-index: 100;
+}
+
+.rainbow {
+    width: 100%;
+    max-width: 400px;
+    height: 200px;
+    border-radius: 200px 200px 0 0;
+    background: linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet);
+    transform: scale(0);
+    animation: grow-rainbow 1.5s 0.5s forwards;
+}
+
+.stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(white 1px, transparent 1px);
+    background-size: 20px 20px;
+    opacity: 0;
+    animation: twinkle 1s infinite, fade-in-stars 1.5s 1s forwards;
+}
+
+.character {
+    position: absolute;
+    bottom: 20%;
+    font-size: 60px;
+    animation: jump 0.5s 2s 2 alternate;
+}
+
+.wow-text {
+    position: absolute;
+    top: 35%;
+    font-size: 3rem;
+    color: #ff00ff;
+    font-weight: bold;
+    opacity: 0;
+    text-shadow: 0 0 10px white;
+    animation: appear-wow 1s 2.5s forwards;
+}
+
+@keyframes grow-rainbow {
+    to { transform: scale(1); }
+}
+
+@keyframes twinkle {
+    50% { opacity: 0.5; }
+}
+
+@keyframes fade-in-stars {
+    to { opacity: 1; }
+}
+
+@keyframes jump {
+    to { transform: translateY(-30px); }
+}
+
+@keyframes appear-wow {
+    to { opacity: 1; transform: scale(1.2); }
+}

@@ -1,0 +1,61 @@
+.high-five-container {
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    z-index: 100;
+}
+
+.animal, .hand {
+    font-size: 100px;
+    position: absolute;
+}
+
+.animal {
+    animation: slide-in-animal 1s forwards;
+}
+
+.hand {
+    animation: slide-in-hand 1s forwards;
+}
+
+.stars-flash {
+    position: absolute;
+    font-size: 80px;
+    opacity: 0;
+    animation: flash 0.5s 1s 3;
+}
+
+.awesome-text {
+    position: absolute;
+    top: 25%;
+    font-size: 4rem;
+    color: #FBBF24; /* Amber */
+    font-weight: bold;
+    opacity: 0;
+    animation: pop-in 1s 1.5s forwards;
+}
+
+@keyframes slide-in-animal {
+    from { transform: translateX(-100vw); }
+    to { transform: translateX(-60px); }
+}
+
+@keyframes slide-in-hand {
+    from { transform: translateX(100vw) scaleX(-1); }
+    to { transform: translateX(60px) scaleX(-1); }
+}
+
+@keyframes flash {
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes pop-in {
+    0% { opacity: 0; transform: scale(0); }
+    100% { opacity: 1; transform: scale(1); }
+}

@@ -1,0 +1,43 @@
+.star-container {
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    z-index: 100;
+}
+
+.star {
+    font-size: 100px;
+    position: absolute;
+    animation: fall-star 4s ease-in forwards;
+}
+
+.oops-text {
+    position: absolute;
+    top: 60%;
+    font-size: 3rem;
+    color: #ECC94B; /* Yellow */
+    font-weight: bold;
+    opacity: 0;
+    animation: pop-up-oops 1s 1s forwards;
+}
+
+@keyframes fall-star {
+    0% {
+        transform: translateY(-100vh) rotate(0);
+        filter: grayscale(0);
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        filter: grayscale(1);
+    }
+}
+
+@keyframes pop-up-oops {
+    to { opacity: 1; }
+}

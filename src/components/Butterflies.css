@@ -1,0 +1,154 @@
+.butterflies-container {
+  position: relative;
+  width: 100%;
+  height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 0;
+  margin: 0 auto;
+  z-index: 100;
+  perspective: 1000px;
+  pointer-events: none;
+}
+
+.butterfly {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  transform: translate(-50%, -50%) scale(var(--scale, 0.9));
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: auto;
+  z-index: var(--z-index, 1000);
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.butterfly-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: all 0.3s ease;
+  filter: grayscale(100%) brightness(0.7);
+  transform-origin: center center;
+  backface-visibility: hidden;
+}
+
+.butterfly:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.butterfly.colored .butterfly-image {
+  filter:
+    drop-shadow(0 0 5px hsla(var(--hue), 100%, 50%, 0.8))
+    drop-shadow(0 0 10px hsla(var(--hue), 100%, 50%, 0.5));
+  animation: float 3s ease-in-out infinite, pulse 1.5s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(5deg);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    filter:
+      drop-shadow(0 0 5px hsla(var(--hue), 100%, 50%, 0.8))
+      drop-shadow(0 0 10px hsla(var(--hue), 100%, 50%, 0.5));
+  }
+  50% {
+    transform: scale(1.1);
+    filter:
+      drop-shadow(0 0 10px hsla(var(--hue), 100%, 50%, 1))
+      drop-shadow(0 0 20px hsla(var(--hue), 100%, 50%, 0.7));
+  }
+}
+
+.butterfly.active {
+  animation: butterfly-float 3s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes butterfly-float {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(var(--scale, 0.9)) translateY(0);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(calc(var(--scale, 0.9) * 1.1)) translateY(-8px);
+  }
+}
+
+/* Celebration effect */
+.celebration-stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2000;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  font-size: var(--star-size, 24px);
+  color: #fff;
+  opacity: 0;
+  text-shadow:
+    0 0 5px #fff,
+    0 0 10px #fff,
+    0 0 20px #fff,
+    0 0 40px #ff0,
+    0 0 80px #ff0;
+  animation:
+    star-float 2s ease-out var(--star-delay, 0s) forwards,
+    star-fade 1.5s ease-in var(--star-delay, 0s) forwards;
+  transform: translate(-50%, -50%) scale(0);
+  will-change: transform, opacity;
+}
+
+@keyframes star-float {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.2) rotate(180deg);
+  }
+  100% {
+    transform: translate(
+      calc(-50% + (var(--tx, 0) * 100px)),
+      calc(-50% + (var(--ty, 0) * 100px))
+    ) scale(0.5) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes star-fade {
+  0%, 100% { opacity: 0; }
+  20%, 80% { opacity: 1; }
+}
+
+/* Word container for animation target */
+.word-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}

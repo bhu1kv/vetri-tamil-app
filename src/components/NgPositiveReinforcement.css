@@ -1,0 +1,12 @@
+.ng-pr-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;z-index:1000}
+.ng-pr-stage{position:relative;width:min(680px,90vw);height:min(420px,70vh);background:linear-gradient(180deg,#fefefe,#f5fbff);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,0.25);overflow:hidden}
+.ng-bear{position:absolute;inset:auto 0 40px 0;display:flex;align-items:center;justify-content:center}
+.ng-bear-img{height:200px;filter:saturate(1.1) contrast(1.05)}
+.ng-paw{position:absolute;top:40%;font-size:42px;animation:clap 0.55s ease-in-out infinite}
+.ng-paw.left{left:35%}
+.ng-paw.right{right:35%;animation-delay:.25s}
+@keyframes clap{0%{transform:scale(1) rotate(0)}50%{transform:scale(1.25) rotate(10deg)}100%{transform:scale(1) rotate(0)}}
+.ng-pr-text{position:absolute;top:22px;left:0;right:0;text-align:center;font-weight:800;font-size:36px;color:#1b5e20;text-shadow:0 2px 0 #fff,0 6px 16px rgba(0,0,0,.2)}
+.ng-confetti{position:absolute;inset:0;pointer-events:none}
+.ng-confetti .piece{position:absolute;left:var(--x);top:-10px;width:10px;height:16px;border-radius:2px;transform:rotate(var(--r));animation:fall var(--d) linear forwards}
+@keyframes fall{to{transform:translateY(120vh) rotate(calc(var(--r) + 360deg))}}

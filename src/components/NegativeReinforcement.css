@@ -1,0 +1,115 @@
+.negative-reinforcement {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  pointer-events: none;
+  background-color: rgba(255, 255, 255, 0.95);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.emoji-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.sad-emoji {
+  position: absolute;
+  font-size: var(--size, 50px); /* Increased base size */
+  left: var(--left, 50%);
+  top: var(--top, 50%);
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(var(--rotation, 0deg)) scale(1.2); /* Slightly increased scale */
+  animation: 
+    fadeInOut var(--duration, 6s) ease-in-out var(--delay, 0s) forwards,
+    float 4s ease-in-out var(--delay, 0s) infinite; /* Slower floating */
+  user-select: none;
+  pointer-events: none;
+  z-index: 1;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2); /* Added shadow for better visibility */
+  will-change: transform, opacity; /* Better performance */
+}
+
+.negative-reinforcement .message {
+  font-family: 'Comic Sans MS', 'Marker Felt', 'Arial Rounded MT', sans-serif;
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #000000 !important; /* Force black to avoid global overrides */
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  margin: 0;
+  padding: 15px 30px;
+  background-color: rgba(255, 255, 255, 0.8);
+  border-radius: 50px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+  animation: bounce 0.8s ease-in-out infinite;
+  position: relative;
+}
+
+@keyframes fadeInOut {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.7) rotate(0deg);
+  }
+  15% {
+    opacity: var(--opacity, 0.9);
+    transform: translate(-50%, -50%) scale(1.1) rotate(5deg);
+  }
+  85% {
+    opacity: var(--opacity, 0.9);
+    transform: translate(-50%, -50%) scale(1.1) rotate(5deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.7) rotate(10deg);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translate(-50%, calc(-50% - 8px)) rotate(-2deg);
+  }
+  50% {
+    transform: translate(-50%, calc(-50% + 8px)) rotate(2deg);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% { 
+    transform: translateY(0) scale(1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  }
+  50% { 
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  }
+}
+
+/* Position particles in different locations */
+.particle:nth-child(1) {
+  top: 20%;
+  left: 20%;
+  animation-delay: 0.1s;
+}
+
+.particle:nth-child(2) {
+  top: 30%;
+  right: 20%;
+  animation-delay: 0.2s;
+}
+
+.particle:nth-child(3) {
+  bottom: 20%;
+  left: 40%;
+  animation-delay: 0.3s;
+}

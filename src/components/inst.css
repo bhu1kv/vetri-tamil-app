@@ -1,0 +1,55 @@
+/* Global container */
+.app-container {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #f6d365, #fda085);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* Instructions Card */
+.instructions-container {
+  background: #fff;
+  padding: 40px;
+  border-radius: 20px;
+  max-width: 700px;
+  width: 100%;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.instructions-title {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 25px;
+  color: #333;
+}
+
+.instructions-content h2 {
+  font-size: 20px;
+  margin-bottom: 15px;
+  color: #444;
+}
+
+.instructions-content ul {
+  list-style: disc inside;
+  padding: 0;
+  margin: 0;
+}
+
+.instructions-content li {
+  font-size: 16px;
+  margin: 10px 0;
+  line-height: 1.6;
+  color: #555;
+}
+
+/* Add hover effect */
+.instructions-content li:hover {
+  background: #f9f9f9;
+  border-left: 4px solid #fda085;
+  padding-left: 8px;
+  transition: 0.3s ease;
+}

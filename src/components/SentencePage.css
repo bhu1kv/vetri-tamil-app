@@ -1,0 +1,226 @@
+.sentence-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+    background-color: #f5f5f5;
+    padding-top: 80px;
+}
+
+.butterflies-section {
+    height: 120px;
+    margin-bottom: 20px;
+    width: 100%;
+    position: relative;
+}
+
+.sentence-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 800px;
+    width: 90%;
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    margin: 20px auto;
+    position: relative;
+}
+
+.sentence-image-container {
+    width: 100%;
+    max-width: 500px;
+    height: 250px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    border: 2px solid #e0e0e0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.sentence-image {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.sentence-image.loaded {
+    opacity: 1;
+}
+
+.sentence-text {
+    font-size: 2.2rem;
+    color: #1a365d;
+    margin: 20px 0;
+    padding: 20px 40px;
+    background-color: #f0f7ff;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.4;
+    border: 2px solid #d0e3ff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.sentence-text:hover {
+    background-color: #e1f0ff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.sentence-text:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.sentence-position {
+    font-size: 1rem;
+    color: #666;
+    margin: 10px 0 20px;
+    font-weight: 500;
+}
+
+.sentence-not-found {
+    text-align: center;
+    padding: 30px;
+    color: #666;
+}
+
+.sentence-not-found h2 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.sentence-text:hover {
+    background-color: #e1f0ff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.sentence-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.nav-button {
+    padding: 12px 24px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: #4CAF50;
+    color: white;
+    font-weight: 600;
+    min-width: 120px;
+    text-align: center;
+}
+
+.nav-button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.nav-button:not(:disabled):hover {
+    background-color: #45a049;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.nav-button:not(:disabled):active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.nav-button:hover {
+    background-color: #45a049;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.nav-button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .sentence-page {
+        padding: 15px;
+        padding-top: 70px;
+    }
+    
+    .sentence-content {
+        padding: 20px 15px;
+        width: 100%;
+    }
+    
+    .sentence-image-container {
+        height: 200px;
+        margin-bottom: 15px;
+    }
+    
+    .sentence-text {
+        font-size: 1.8rem;
+        padding: 15px 20px;
+        margin: 15px 0;
+    }
+    
+    .sentence-navigation {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding-top: 15px;
+    }
+    
+    .nav-buttons {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+    }
+    
+    .nav-button {
+        width: 100%;
+        padding: 10px 15px;
+        font-size: 0.95rem;
+        flex: 1;
+    }
+}
+
+/* Animation for image loading */
+@keyframes pulse {
+    0% { opacity: 0.6; }
+    50% { opacity: 0.8; }
+    100% { opacity: 0.6; }
+}
+
+.sentence-image:not(.loaded) {
+    animation: pulse 1.5s infinite;
+    background-color: #f0f0f0;
+}
